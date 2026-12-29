@@ -2,7 +2,13 @@
 
 Causal machine learning on a real randomised email test with 64,000 customers.
 
-**Live report:** https://qurban-data.github.io/upliftlab/
+**Live dashboard:** https://qurban-data.github.io/upliftlab/
+
+[![Test results](og-1.png)](https://qurban-data.github.io/upliftlab/)
+
+| [![Customers](og-2.png)](https://qurban-data.github.io/upliftlab/customers.html) | [![Campaign planner](og-3.png)](https://qurban-data.github.io/upliftlab/planner.html) |
+|---|---|
+| Customers | Campaign planner |
 
 ## Question
 
@@ -42,7 +48,7 @@ Two findings are still useful:
 pip install -r requirements.txt
 ./get_data.sh
 python src/run.py        # about 2 minutes on 2 CPU cores
-python build_page.py
+python src/export.py && python build_page.py
 python -m pytest tests
 ```
 

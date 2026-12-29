@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UpliftLab | Who responds to which email</title><meta name="description" content="Causal machine learning on a real randomised email test with 64,000 customers.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://qurban-data.github.io/upliftlab/customers.html"><meta property="og:title" content="UpliftLab | Who responds to which email"><meta property="og:description" content="Causal machine learning on a real randomised email test with 64,000 customers.">
+<meta property="og:image" content="https://qurban-data.github.io/upliftlab/og-2.png"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1254"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%232a2723%22/%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%2220%22%20height%3D%2214%22%20rx%3D%222.500%22%20fill%3D%22%23f3ebdd%22/%3E%3Cpath%20d%3D%22M7%2011l9%207%209-7%22%20fill%3D%22none%22%20stroke%3D%22%23c2622d%22%20stroke-width%3D%222.200%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="ui.css"><style>:root{--bg:#f1e8d9;--rail:#e6dac6;--card:#fffdf9;--ink:#2a2723;--mid:#6b6358;--line:#ebe3d5;--a:#0b76a0;--b:#c2622d}.cus{grid-template-columns:minmax(0,1.250fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:237px 237px}.cus>:first-child{grid-row:1/3}</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2a2723"/><rect x="6" y="9" width="20" height="14" rx="2.500" fill="#f3ebdd"/><path d="M7 11l9 7 9-7" fill="none" stroke="#c2622d" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>UpliftLab</a><nav aria-label="Views"><a href="./">Test results</a><a href="customers.html" aria-current=page>Customers</a><a href="planner.html">Planner</a></nav><a class="code" href="https://github.com/Qurban-data/upliftlab">Code on GitHub</a></header>
+<main>
+<h1>The women’s email is wasted on men’s-only buyers</h1>
+<div class="grid cus">
+<section class="card"><h2>By past purchases <small>extra visits per 100 customers</small></h2><div class="fill" id="g0"></div><div class="key"><span><i style="background:var(--a)"></i>Men’s email</span><span><i style="background:var(--b)"></i>Women’s email</span><span><i style="background:#ddd3c2"></i>95% interval</span></div></section>
+<section class="card"><h2>Last order</h2><div class="fill" id="g1"></div></section>
+<section class="card"><h2>Spent last year</h2><div class="fill" id="g2"></div></section>
+<section class="card"><h2>Channel</h2><div class="fill" id="g3"></div></section>
+<section class="card"><h2>Area</h2><div class="fill" id="g4"></div></section>
+</div>
+<footer>Data: MineThatData email test, K. Hillstrom (2008). Customers were assigned at random, and results are visits within two weeks. Gurban Rajabov, 2026.</footer>
+</main>
+<script src="data.js"></script><script src="ui.js"></script>
+<script>
+const G=['Past purchases','Last order','Spent last year','Channel','Area'];
+G.forEach((g,j)=>chart('#g'+j,(w,h)=>{const R=D.cells.filter(c=>c.group===g),Y=scale(0,j?12:18,h-(j?24:46),6),cw=(w-24)/3,bw=Math.min(cw*.36,j?30:58);let s='';
+ for(const v of j?[0,5,10]:[0,5,10,15])s+=`<line x1="22" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?LINE:'#b5ab9b'}"/>`+T(15,Y(v)+4,v,'text-anchor="end"');
+ R.forEach((c,i)=>{const x=24+cw*(i+.5);[['mens',A,-1,'Men’s email'],['womens',B,1,'Women’s email']].forEach(([k,col,d,n])=>{const v=c[k],e=1.96*c[k+'_se'],l=x+(d<0?-bw-2:2),y=Y(v),r=Math.min(5,Y(0)-y);
+  s+=`<g data-t="${n}, ${c.name}\n+${v.toFixed(1)} visits per 100 (95%: ${(v-e).toFixed(1)} to ${(v+e).toFixed(1)})\n${nf(c.n)} customers"><path d="M${l} ${Y(0)}V${y+r}q0 ${-r} ${r} ${-r}H${l+bw-r}q${r} 0 ${r} ${r}V${Y(0)}z" fill="${col}"/><line x1="${l+bw/2}" x2="${l+bw/2}" y1="${Y(v+e)}" y2="${Y(Math.max(0,v-e))}" stroke="#ddd3c2" stroke-width="${j?4:6}" stroke-linecap="round" style="mix-blend-mode:normal"/><circle cx="${l+bw/2}" cy="${y}" r="${j?3:4}" fill="${INK}"/></g>`;
+  if(!j)s+=T(l+bw/2,Y(v+e)-9,'+'+v.toFixed(1),'text-anchor="middle" class="xl"')});
+  const nm=c.name.replace(' months ago',' mo').replace(' or more','+').replace('Under ','< ');s+=T(x,h-(j?5:24),nm,'text-anchor="middle" class="v"')+(j?'':T(x,h-6,nf(c.n)+' people','text-anchor="middle"'))});return s},'Extra visits by '+g.toLowerCase()));
+</script>
+</body>
+</html>
