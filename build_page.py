@@ -66,3 +66,5 @@ $('#all').onclick=e=>{const p=e.target.dataset?.p;if(p){pick=p.split(',').map(Nu
 const Q=[['Men’s to all',[1,1,1]],['Women’s to all',[2,2,2]],['Women’s, skip men’s-only',[0,2,2]]];pills('#quick',Q.map(q=>q[0]),i=>{pick=[...Q[i][1]];show()},-1);show();'''
 for i, (c, b, s) in enumerate(((CSS1, B1, S1), (CSS2, B2, S2), (CSS3, B3, S3))):
     open(P['tabs'][i][0], 'w').write(page({**P, 'css': c}, i, b, s))
+# Same first page under its own address, so link previews are not served from an old cache.
+open('results.html', 'w').write(open('index.html').read().replace(f'content="{P["url"]}"', f'content="{P["url"]}results.html"', 1))

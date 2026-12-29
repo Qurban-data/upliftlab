@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UpliftLab | Email test results</title><meta name="description" content="Causal machine learning on a real randomised email test with 64,000 customers.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://qurban-data.github.io/upliftlab/results.html"><meta property="og:title" content="UpliftLab | Email test results"><meta property="og:description" content="Causal machine learning on a real randomised email test with 64,000 customers.">
+<meta property="og:image" content="https://qurban-data.github.io/upliftlab/og-1.png"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1254"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%232a2723%22/%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%2220%22%20height%3D%2214%22%20rx%3D%222.500%22%20fill%3D%22%23f3ebdd%22/%3E%3Cpath%20d%3D%22M7%2011l9%207%209-7%22%20fill%3D%22none%22%20stroke%3D%22%23c2622d%22%20stroke-width%3D%222.200%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="ui.css"><style>:root{--bg:#f1e8d9;--rail:#e6dac6;--card:#fffdf9;--ink:#2a2723;--mid:#6b6358;--line:#ebe3d5;--a:#0b76a0;--b:#c2622d}.res{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:330px 144px}.res>*{grid-column:span 2}.res>:nth-child(4){grid-column:span 4}.arm{display:grid;grid-template-columns:1fr auto;align-items:start;margin-bottom:12px}.arm h2{margin:0 0 6px;font-size:16px}.arm .big{font-size:50px}.arm svg{width:84px;height:62px}.arm .cap{display:block;margin-top:4px}</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2a2723"/><rect x="6" y="9" width="20" height="14" rx="2.500" fill="#f3ebdd"/><path d="M7 11l9 7 9-7" fill="none" stroke="#c2622d" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>UpliftLab</a><nav aria-label="Views"><a href="./" aria-current=page>Test results</a><a href="customers.html">Customers</a><a href="planner.html">Planner</a></nav><a class="code" href="https://github.com/Qurban-data/upliftlab">Code on GitHub</a></header>
+<main>
+<h1>One email won. Personalising it added almost nothing.</h1>
+<div class="grid res">
+<section class="card"><div class="arm"><div><h2>No email</h2><p class="big" style="color:#6b6358" id="n0"></p><span class="cap">visited the shop</span></div><svg viewBox="0 0 84 62" aria-hidden="true"><rect x="8" y="9" width="68" height="46" rx="6" fill="none" stroke="#b5ab9b" stroke-width="3" stroke-dasharray="6 6"/><path d="M11 13l31 23 31-23" fill="none" stroke="#b5ab9b" stroke-width="3" stroke-dasharray="6 6"/></svg></div><div class="fill" id="p0"></div></section><section class="card"><div class="arm"><div><h2>Women’s email</h2><p class="big" style="color:var(--b)" id="n2"></p><span class="cap">visited the shop</span></div><svg viewBox="0 0 84 62" aria-hidden="true"><g transform="rotate(-5 42 31)"><rect x="8" y="9" width="68" height="46" rx="6" fill="var(--b)"/><path d="M11 13l31 23 31-23" fill="none" stroke="#fffdf9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="fill" id="p2"></div></section><section class="card"><div class="arm"><div><h2>Men’s email</h2><p class="big" style="color:var(--a)" id="n1"></p><span class="cap">visited the shop</span></div><svg viewBox="0 0 84 62" aria-hidden="true"><g transform="rotate(-5 42 31)"><rect x="8" y="9" width="68" height="46" rx="6" fill="var(--a)"/><path d="M11 13l31 23 31-23" fill="none" stroke="#fffdf9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="fill" id="p1"></div></section>
+<section class="card"><h2>What personalising adds <small>extra visits per 1,000 customers, against the men’s email for all</small></h2><div class="fill" id="ci"></div></section>
+<section class="card"><h2>Spend per customer</h2><div class="fill" id="sp"></div></section>
+</div>
+<footer>Data: MineThatData email test, K. Hillstrom (2008). Customers were assigned at random, and results are visits within two weeks. Gurban Rajabov, 2026.</footer>
+</main>
+<script src="data.js"></script><script src="ui.js"></script>
+<script>
+const C=['#9b9184',A,B];
+[0,2,1].forEach(k=>{const v=D.arm_visit[k]*100;$('#n'+k).textContent=v.toFixed(1)+'%';
+ chart('#p'+k,(w,h)=>{const n=w>430?25:20,R=100/n,cw=w/n,ch=h/R,s=Math.min(cw/15,ch/27);let o='';
+  for(let i=0;i<100;i++){const f=Math.max(0,Math.min(1,v-i)),x=(i%n)*cw+cw/2,y=Math.floor(i/n)*ch+ch/2,g='<circle cy="-8.500" r="4"/><path d="M-5.500 11V2a5.500 5.500 0 0 1 11 0v9z"/>';
+   o+=`<g transform="translate(${r1(x)} ${r1(y)}) scale(${s.toFixed(3)})"><g fill="#e9e0d1">${g}</g>${f?`<g fill="${C[k]}"${f<1?` style="clip-path:inset(0 ${Math.round((1-f)*100)}% 0 0)"`:''}>${g}</g>`:''}</g>`}
+  return`<g data-t="${v.toFixed(1)} of every 100 customers visited\n${nf(D.arm_n[k])} customers in this group">${o}<rect width="${w}" height="${h}" fill="transparent"/></g>`},v.toFixed(1)+' of 100 customers visited')});
+chart('#ci',(w,h)=>{const p=D.personal_vs_mens,X=scale(-10,20,14,w-14),y=h/2-6;let s='';for(const v of[-10,-5,0,5,10,15,20])s+=`<line x1="${X(v)}" x2="${X(v)}" y1="4" y2="${h-22}" stroke="${v?LINE:INK}" stroke-width="${v?1:2}"/>`+T(X(v),h-4,(v>0?'+':'')+v,`text-anchor="middle"${v?'':' class="v"'}`);
+ return s+`<rect x="${X(p.lo)}" y="${y-13}" width="${X(p.hi)-X(p.lo)}" height="26" rx="13" fill="#9cc7d8" data-t="95% interval: ${p.lo.toFixed(1)} to +${p.hi.toFixed(1)}"/>`+D.personal_vs_mens.runs.map(r=>`<circle cx="${X(r)}" cy="${y}" r="3.500" fill="${A}" opacity=".45"/>`).join('')+`<circle cx="${X(p.per_1000)}" cy="${y}" r="9" fill="${A}" stroke="#fff" stroke-width="3"/>`+T(X(p.hi)+14,y+6,'+'+p.per_1000.toFixed(1),'class="xl"')+(w>500?T(X(p.hi)+56,y+5,'the interval includes zero'):'')},'Interval for the gain from personalising');
+chart('#sp',(w,h)=>[0,2,1].map((k,i)=>{const v=D.arm_spend[k],y=(i+.5)*h/3,W=w-110-50;return T(0,y+5,['No email','Men’s email','Women’s email'][k])+`<rect x="110" y="${y-9}" width="${W*v/1.43}" height="18" rx="5" fill="${C[k]}"/>`+T(110+W*v/1.43+8,y+5,'$'+v.toFixed(2),'class="v"')}).join(''),'Average spend per customer');
+</script>
+</body>
+</html>
